@@ -34,3 +34,70 @@
 .publication-meta{font-size:11px!important;font-weight:700;color:#727a6b!important;margin:0 0 10px!important}
 .publication-card p{font-size:13px;color:#626b5e;line-height:1.65}
 .publication-card .text-link{margin-top:auto;padding-top:10px;align-self:flex-start}
+
+/* ===== RESEARCH & ARTICLES: MOBILE FIX ===== */
+
+#research,
+#research * {
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+#research {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+#research h1,
+#research h2,
+#research h3,
+#research h4,
+#research p,
+#research a,
+#research span {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    white-space: normal;
+}
+
+#research .publication-card,
+#research .research-card,
+#research .article-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 768px) {
+
+    #research .research-grid,
+    #research .publication-grid,
+    #research .articles-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) !important;
+        width: 100%;
+        gap: 18px;
+    }
+
+    #research .publication-card,
+    #research .research-card,
+    #research .article-card {
+        width: 100%;
+        padding: 20px;
+        margin: 0;
+    }
+
+    #research h3 {
+        font-size: 19px;
+        line-height: 1.4;
+    }
+
+    #research p {
+        font-size: 14px;
+        line-height: 1.7;
+    }
+}
