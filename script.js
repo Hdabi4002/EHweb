@@ -67,15 +67,11 @@
 
   const permanentTestimonials = [
     {
-      name: 'Ayesha Khan',
-      text: 'I had a very positive experience at Earth Herbal. The staff was welcoming and helpful.'
+      name: 'Mohd. Tabish',
+      text: 'I had a wonderful experience with Earth Herbal. The consultation was helpful, and I received clear guidance throughout the process.'
     },
     {
-      name: 'Mohammad Arif',
-      text: 'The team was polite and professional. I appreciated their attention and guidance.'
-    },
-    {
-      name: 'Fatima Siddiqui',
+      name: 'Fatima',
       text: 'Everything was explained clearly, and I felt comfortable throughout my visit.'
     },
     {
