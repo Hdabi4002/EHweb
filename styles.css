@@ -130,3 +130,16 @@
     margin-bottom: 8px;
     color: #495642;
 }
+/* Professional Experience - Doctor Profile */
+.doctor-info ul.doctor-experience {
+    margin: 12px 0;
+    padding-left: 18px;
+}
+
+.doctor-info ul.doctor-experience li {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    line-height: 1.6;
+    margin-bottom: 7px;
+    color: #495642 !important;
+}
