@@ -116,3 +116,17 @@
 .doctor-experience li::marker {
     color: #536b3f;
 }
+
+/* Doctor Experience Details */
+.doctor-experience {
+    padding-left: 20px;
+    margin: 15px 0;
+}
+
+.doctor-experience li {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.7;
+    margin-bottom: 8px;
+    color: #495642;
+}
