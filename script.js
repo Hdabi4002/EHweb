@@ -33,8 +33,16 @@
   function notify(message) { toast.textContent = message; toast.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => toast.classList.remove('show'), 3600); }
   function openModal(id) { const modal = $('#' + id); modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; const focus = $('input,textarea,button', modal); focus?.focus(); }
   function closeModal(id) { const modal = $('#' + id); modal.classList.remove('is-open'); modal.setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
-  $$('[data-close]').forEach(el => el.addEventListener('click', () => closeModal(el.dataset.close === 'buy' ? 'buyModal' : 'testimonialModal')));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeModal('buyModal'); closeModal('testimonialModal'); } });
+  $$('[data-close]').forEach(el => {
+  el.addEventListener('click', () => {
+    if (el.dataset.close === 'buy') closeModal('buyModal');
+  });
+});
+  document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal('buyModal');
+  }
+});
 
   document.addEventListener('click', e => {
     const buy = e.target.closest('.buy-btn');
@@ -54,30 +62,43 @@
     e.target.reset();
   });
 
-  // Static-site testimonial fallback: saved locally on this browser only.
+  // Permanent testimonials
   const testimonialBox = $('.testimonial-boxes');
-  function renderTestimonials() {
-    let entries = [];
-    try { entries = JSON.parse(localStorage.getItem('earthherbal_testimonials') || '[]'); } catch (_) { entries = []; }
+
+  const permanentTestimonials = [
+    {
+      name: 'Ayesha Khan',
+      text: 'I had a very positive experience at Earth Herbal. The staff was welcoming and helpful.'
+    },
+    {
+      name: 'Mohammad Arif',
+      text: 'The team was polite and professional. I appreciated their attention and guidance.'
+    },
+    {
+      name: 'Fatima Siddiqui',
+      text: 'Everything was explained clearly, and I felt comfortable throughout my visit.'
+    },
+    {
+      name: 'Abdul Rahman',
+      text: 'I appreciate the professional service and friendly environment at Earth Herbal.'
+    }
+  ];
+
+  if (testimonialBox) {
     testimonialBox.innerHTML = '';
-    if (!entries.length) { const p = document.createElement('p'); p.className = 'testimonial-empty'; p.textContent = 'No testimonials have been published yet.'; testimonialBox.append(p); return; }
-    entries.slice().reverse().forEach(item => {
-      const card = document.createElement('article'); card.className = 'testimonial-box';
-      const p = document.createElement('p'); p.textContent = `“${item.text}”`;
-      const h = document.createElement('h4'); h.textContent = `— ${item.name || 'Anonymous'}`;
-      card.append(p, h); testimonialBox.append(card);
+
+    permanentTestimonials.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'testimonial-box';
+
+      const p = document.createElement('p');
+      p.textContent = `“${item.text}”`;
+
+      const h = document.createElement('h4');
+      h.textContent = `— ${item.name}`;
+
+      card.append(p, h);
+      testimonialBox.append(card);
     });
   }
-  $('#addTestimonial').addEventListener('click', () => openModal('testimonialModal'));
-  $('#testimonialForm').addEventListener('submit', e => {
-    e.preventDefault();
-    const item = { name: $('#tName').value.trim(), text: $('#tText').value.trim(), createdAt: Date.now() };
-    if (!item.text) return;
-    try {
-      const all = JSON.parse(localStorage.getItem('earthherbal_testimonials') || '[]');
-      all.push(item); localStorage.setItem('earthherbal_testimonials', JSON.stringify(all));
-      renderTestimonials(); closeModal('testimonialModal'); e.target.reset(); notify('Thank you. Your testimonial is saved on this device.');
-    } catch (_) { notify('Could not save the testimonial in this browser.'); }
-  });
-  renderTestimonials();
 })();
