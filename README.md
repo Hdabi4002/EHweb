@@ -76,9 +76,6 @@ No additional packages or build tools are required.
 ## ⚙️ Important Notes
 
 - Medicine enquiries use the visitor's default email application through `mailto:`.
-- Testimonials are stored in the visitor's browser using local storage; they are not shared across devices or users.
-- The website is a static front-end project and does not currently use a central database or backend.
-- Medical and medicine-related information should be verified by qualified healthcare professionals before use.
 
 ## 👨‍⚕️ About EarthHerbal
 
